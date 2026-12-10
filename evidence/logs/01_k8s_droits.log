@@ -1,0 +1,17 @@
+==================================================================
+PREUVE      : 01_k8s_droits
+Date/heure  : 10/12/2026 16:58:46 UTC
+Namespace   : user-w-slimane-ece
+Pod (host)  : vscode-pyspark-286213-0
+Utilisateur : onyxia
+Commande    : bash -c echo ">kubectl auth can-i create pods"; kubectl auth can-i create pods; echo "> kubectl auth can-i create jobs"; kubectl auth can-i create jobs
+==================================================================
+>kubectl auth can-i create pods
+yes
+> kubectl auth can-i create jobs
+yes
+==================================================================
+Fin         : 10/12/2026 16:58:46 UTC — code de sortie 0
+Log         : evidence/logs/01_k8s_droits.log
+À FAIRE     : capture d'écran → evidence/01_k8s_droits.png, commit
+==================================================================
