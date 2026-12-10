@@ -1,0 +1,17 @@
+# Données locales (les données brutes vivent sur S3 ; voir README pour les télécharger)
+data/
+
+# Secrets
+.env
+k8s/secret.yaml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Spark / divers
+spark-warehouse/
+metastore_db/
+derby.log
+.DS_Store
