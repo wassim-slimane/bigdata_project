@@ -2,14 +2,14 @@
 # Lance un script PySpark en local, sobre en mémoire (service Onyxia limité à 2 Go de RAM).
 #
 # - Spark local sur 1 cœur, sans interface web, tas JVM du driver limité (SPARK_DRIVER_MEMORY,
-#   384m par défaut) : aucun pod executor n'est créé sur Kubernetes.
+#   512m par défaut, minimum accepté par Spark ≈ 450m) : aucun pod executor n'est créé sur Kubernetes.
 # - Garde-fou : si la mémoire anonyme du conteneur dépasse MEM_LIMIT_MB (1700 par défaut),
 #   Spark est arrêté avant que le conteneur ne soit tué.
 #
 # Usage : src/spark/run_local.sh src/spark/bronze_to_silver.py [options du script]
 set -uo pipefail
 
-SPARK_DRIVER_MEMORY="${SPARK_DRIVER_MEMORY:-384m}"
+SPARK_DRIVER_MEMORY="${SPARK_DRIVER_MEMORY:-512m}"
 MEM_LIMIT_MB="${MEM_LIMIT_MB:-1700}"
 CGROUP_STAT=/sys/fs/cgroup/memory.stat
 
