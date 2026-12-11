@@ -1,0 +1,35 @@
+==================================================================
+PREUVE      : 07_s3_gold
+Date/heure  : 11/12/2026 17:50:26 UTC
+Namespace   : user-w-slimane-ece
+Pod (host)  : vscode-pyspark-286213-0
+Utilisateur : onyxia
+Commande    : aws s3 ls --recursive s3://user-w-slimane-ece/thermo/gold/
+==================================================================
+2026-12-11 17:48:16          0 thermo/gold/dim_block/_SUCCESS
+2026-12-11 17:48:16        998 thermo/gold/dim_block/part-00000-de29b0bf-64db-4ce5-8e26-38108cb070f9-c000.snappy.parquet
+2026-12-11 17:48:13          0 thermo/gold/dim_date/_SUCCESS
+2026-12-11 17:48:13       4654 thermo/gold/dim_date/part-00000-5bbb159b-850c-4e72-aa4a-7492a690d897-c000.snappy.parquet
+2026-12-11 17:48:22          0 thermo/gold/dim_departement/_SUCCESS
+2026-12-11 17:48:22       3224 thermo/gold/dim_departement/part-00000-ddf9ecd3-d704-4e04-b90d-e74c8f9f74f9-c000.snappy.parquet
+2026-12-11 17:48:20          0 thermo/gold/dim_region/_SUCCESS
+2026-12-11 17:48:19       1394 thermo/gold/dim_region/part-00000-4eb46f41-c855-429b-8ea2-34c6d6837cac-c000.snappy.parquet
+2026-12-11 17:48:24          0 thermo/gold/dim_station/_SUCCESS
+2026-12-11 17:48:24       6873 thermo/gold/dim_station/part-00000-181cf727-55a9-40dc-b991-6e2b5855f089-c000.snappy.parquet
+2026-12-11 17:48:27          0 thermo/gold/fact_energy_block/_SUCCESS
+2026-12-11 17:48:27     375372 thermo/gold/fact_energy_block/part-00000-9411e098-68e0-4499-9739-7219f4e625a8-c000.snappy.parquet
+2026-12-11 17:48:37          0 thermo/gold/fact_energy_weather_block/_SUCCESS
+2026-12-11 17:48:37     842674 thermo/gold/fact_energy_weather_block/part-00000-6e249e72-cf38-4319-b9fa-e4a45bec7748-c000.snappy.parquet
+2026-12-11 17:48:30          0 thermo/gold/fact_weather_station_day/_SUCCESS
+2026-12-11 17:48:30     232478 thermo/gold/fact_weather_station_day/part-00000-8edd905f-88e5-4c39-8c48-9b91126a1e53-c000.snappy.parquet
+2026-12-11 17:48:52          0 thermo/gold/kpi_conso_per_capita/_SUCCESS
+2026-12-11 17:48:52       2497 thermo/gold/kpi_conso_per_capita/part-00000-897ddf68-05a0-4df9-a79d-9c3481854498-c000.snappy.parquet
+2026-12-11 17:48:49          0 thermo/gold/kpi_heating_threshold/_SUCCESS
+2026-12-11 17:48:49       8550 thermo/gold/kpi_heating_threshold/part-00000-7380c656-799c-4e0a-967a-e8ec3a8c986a-c000.snappy.parquet
+2026-12-11 17:48:45          0 thermo/gold/kpi_thermosensitivity/_SUCCESS
+2026-12-11 17:48:45      12086 thermo/gold/kpi_thermosensitivity/part-00000-bf35f35c-22c1-45d4-bfae-87b8346bfef8-c000.snappy.parquet
+==================================================================
+Fin         : 11/12/2026 17:50:28 UTC — code de sortie 0
+Log         : evidence/logs/07_s3_gold.log
+À FAIRE     : capture d'écran → evidence/07_s3_gold.png, commit
+==================================================================

@@ -1,0 +1,92 @@
+==================================================================
+PREUVE      : 06_spark_gold
+Date/heure  : 11/12/2026 17:47:42 UTC
+Namespace   : user-w-slimane-ece
+Pod (host)  : vscode-pyspark-286213-0
+Utilisateur : onyxia
+Commande    : src/spark/run_local.sh src/spark/silver_to_gold.py
+==================================================================
+WARNING: Using incubator modules: jdk.incubator.vector
+/opt/spark/python/lib/pyspark.zip/pyspark/testing/utils.py:127: FutureWarning: PySpark does not yet fully support pandas >= 3.0.0. Some features may not work correctly. It is recommended to use pandas < 3.0.0 for now.
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/12/11 17:47:49 INFO SparkContext: Running Spark version 4.3.0
+26/12/11 17:47:49 INFO SparkContext: OS info Linux, 7.0.0-29-generic, amd64
+26/12/11 17:47:49 INFO SparkContext: Java version 21.0.13.1+2-1-24.04.1-Ubuntu
+26/12/11 17:47:50 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/11 17:47:50 INFO ResourceUtils: ==============================================================
+26/12/11 17:47:50 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/12/11 17:47:50 INFO ResourceUtils: ==============================================================
+26/12/11 17:47:50 INFO SparkContext: Submitted application: silver_to_gold
+26/12/11 17:47:50 INFO SecurityManager: Changing view acls to: onyxia
+26/12/11 17:47:50 INFO SecurityManager: Changing modify acls to: onyxia
+26/12/11 17:47:50 INFO SecurityManager: Changing view acls groups to: onyxia
+26/12/11 17:47:50 INFO SecurityManager: Changing modify acls groups to: onyxia
+26/12/11 17:47:50 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: onyxia groups with view permissions: EMPTY; users with modify permissions: onyxia; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/11 17:47:50 INFO Utils: Successfully started service 'sparkDriver' on port 39795.
+26/12/11 17:47:50 INFO SparkEnv: Registering MapOutputTracker
+26/12/11 17:47:50 INFO SparkEnv: Registering BlockManagerMaster
+26/12/11 17:47:50 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/11 17:47:50 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/12/11 17:47:50 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/11 17:47:50 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-8d9a27ee-8b07-4414-b299-38ec48930b3e
+26/12/11 17:47:50 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/11 17:47:51 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 2048, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/12/11 17:47:51 INFO ResourceProfile: Limiting resource is cpu
+26/12/11 17:47:51 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/11 17:47:51 INFO SecurityManager: Changing view acls to: onyxia
+26/12/11 17:47:51 INFO SecurityManager: Changing modify acls to: onyxia
+26/12/11 17:47:51 INFO SecurityManager: Changing view acls groups to: onyxia
+26/12/11 17:47:51 INFO SecurityManager: Changing modify acls groups to: onyxia
+26/12/11 17:47:51 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: onyxia groups with view permissions: EMPTY; users with modify permissions: onyxia; groups with modify permissions: EMPTY; RPC SSL disabled
+26/12/11 17:47:51 INFO StreamingShuffleManager: Using StreamingShuffleManager
+26/12/11 17:47:51 INFO Executor: Starting executor ID driver on host vscode-pyspark-286213-0.vscode-pyspark-286213.user-w-slimane-ece.svc.cluster.local
+26/12/11 17:47:51 INFO Executor: Running Spark version 4.3.0
+26/12/11 17:47:51 INFO Executor: OS info Linux, 7.0.0-29-generic, amd64
+26/12/11 17:47:51 INFO Executor: Java version 21.0.13.1+2-1-24.04.1-Ubuntu
+26/12/11 17:47:51 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/12/11 17:47:51 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@49383428 for default.
+26/12/11 17:47:51 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 33493.
+26/12/11 17:47:51 INFO NettyBlockTransferService: Server created on vscode-pyspark-286213-0.vscode-pyspark-286213.user-w-slimane-ece.svc.cluster.local:33493
+26/12/11 17:47:51 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/12/11 17:47:51 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, vscode-pyspark-286213-0.vscode-pyspark-286213.user-w-slimane-ece.svc.cluster.local, 33493, None)
+26/12/11 17:47:51 INFO BlockManagerMasterEndpoint: Registering block manager vscode-pyspark-286213-0.vscode-pyspark-286213.user-w-slimane-ece.svc.cluster.local:33493 with 117.0 MiB RAM, BlockManagerId(driver, vscode-pyspark-286213-0.vscode-pyspark-286213.user-w-slimane-ece.svc.cluster.local, 33493, None)
+26/12/11 17:47:51 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, vscode-pyspark-286213-0.vscode-pyspark-286213.user-w-slimane-ece.svc.cluster.local, 33493, None)
+26/12/11 17:47:51 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, vscode-pyspark-286213-0.vscode-pyspark-286213.user-w-slimane-ece.svc.cluster.local, 33493, None)
+2026-12-11 17:47:56,582 INFO silver_to_gold : Silver : s3a://user-w-slimane-ece/thermo/silver
+2026-12-11 17:47:56,582 INFO silver_to_gold : Gold   : s3a://user-w-slimane-ece/thermo/gold
+2026-12-11 17:47:56,583 INFO silver_to_gold : Paramètres : YEAR=2025, TM_MAX=15.0 °C
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+2026-12-11 17:48:14,745 INFO silver_to_gold : QUALITE | gold        | dim_date (lignes écrites)                     | 365
+2026-12-11 17:48:16,878 INFO silver_to_gold : QUALITE | gold        | dim_block (lignes écrites)                    | 4
+2026-12-11 17:48:20,582 INFO silver_to_gold : QUALITE | gold        | dim_region (lignes écrites)                   | 12
+2026-12-11 17:48:22,571 INFO silver_to_gold : QUALITE | gold        | dim_departement (lignes écrites)              | 94
+2026-12-11 17:48:25,201 INFO silver_to_gold : QUALITE | gold        | dim_station (lignes écrites)                  | 94
+2026-12-11 17:48:28,124 INFO silver_to_gold : QUALITE | gold        | fact_energy_block (lignes écrites)            | 17520
+2026-12-11 17:48:31,031 INFO silver_to_gold : QUALITE | gold        | fact_weather_station_day (lignes écrites)     | 34300
+2026-12-11 17:48:38,286 INFO silver_to_gold : QUALITE | gold        | fact_energy_weather_block (lignes écrites)    | 17520
+2026-12-11 17:48:46,297 INFO silver_to_gold : QUALITE | gold        | kpi_thermosensitivity (lignes écrites)        | 240
+2026-12-11 17:48:50,276 INFO silver_to_gold : QUALITE | gold        | kpi_heating_threshold (lignes écrites)        | 349
+2026-12-11 17:48:52,743 INFO silver_to_gold : QUALITE | gold        | kpi_conso_per_capita (lignes écrites)         | 12
+2026-12-11 17:48:53,889 INFO silver_to_gold : RESULTAT | région                       |  n_obs |    MW/°C |  MW/°C/M hab |    R² |  MWh/hab
+2026-12-11 17:48:53,890 INFO silver_to_gold : RESULTAT | Bretagne                     |    870 |    138.2 |         40.1 |  0.69 |     6.33
+2026-12-11 17:48:53,890 INFO silver_to_gold : RESULTAT | Normandie                    |    934 |    125.9 |         37.6 |  0.72 |     7.73
+2026-12-11 17:48:53,890 INFO silver_to_gold : RESULTAT | Pays de la Loire             |    870 |    145.2 |         37.2 |  0.67 |     6.53
+2026-12-11 17:48:53,890 INFO silver_to_gold : RESULTAT | Centre-Val de Loire          |    922 |     94.2 |         36.4 |  0.72 |     6.90
+2026-12-11 17:48:53,890 INFO silver_to_gold : RESULTAT | Nouvelle-Aquitaine           |    822 |    223.6 |         36.4 |  0.68 |     6.72
+2026-12-11 17:48:53,890 INFO silver_to_gold : RESULTAT | Occitanie                    |    742 |    202.6 |         33.1 |  0.69 |     5.95
+2026-12-11 17:48:53,891 INFO silver_to_gold : RESULTAT | Provence-Alpes-Côte d'Azur   |    690 |    172.6 |         33.1 |  0.58 |     7.39
+2026-12-11 17:48:53,891 INFO silver_to_gold : RESULTAT | Auvergne-Rhône-Alpes         |    898 |    242.3 |         29.5 |  0.66 |     7.61
+2026-12-11 17:48:53,891 INFO silver_to_gold : RESULTAT | Hauts-de-France              |    978 |    161.2 |         26.9 |  0.61 |     7.80
+2026-12-11 17:48:53,891 INFO silver_to_gold : RESULTAT | Bourgogne-Franche-Comté      |    934 |     74.4 |         26.5 |  0.57 |     6.97
+2026-12-11 17:48:53,891 INFO silver_to_gold : RESULTAT | Île-de-France                |    902 |    318.9 |         25.6 |  0.62 |     5.27
+2026-12-11 17:48:53,891 INFO silver_to_gold : RESULTAT | Grand Est                    |    950 |    130.7 |         23.5 |  0.58 |     7.55
+2026-12-11 17:48:54,389 INFO silver_to_gold : Silver → gold terminé
+2026-12-11 17:48:54,389 INFO py4j.clientserver : Closing down clientserver connection
+Mémoire anonyme du conteneur, pic observé : 1497 Mo (limite de garde 1700 Mo)
+==================================================================
+Fin         : 11/12/2026 17:48:55 UTC — code de sortie 0
+Log         : evidence/logs/06_spark_gold.log
+À FAIRE     : capture d'écran → evidence/06_spark_gold.png, commit
+==================================================================
