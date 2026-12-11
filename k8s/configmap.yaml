@@ -25,6 +25,6 @@ data:
   # Paramètres d'analyse
   TM_MAX: "15"
   # Spark local dans le pod : tas du driver et garde-fou mémoire de run_local.sh,
-  # inférieur à la limite mémoire du conteneur (1536Mi, voir job-pipeline.yaml)
+  # inférieur à la limite mémoire du conteneur (2048Mi, voir job-pipeline.yaml)
   SPARK_DRIVER_MEMORY: "512m"
-  MEM_LIMIT_MB: "1300"
+  MEM_LIMIT_MB: "1850"
