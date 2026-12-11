@@ -19,13 +19,12 @@ preuve d'exécution.
 Chemins : par défaut ``s3a://$BUCKET/$BRONZE_PREFIX`` et ``s3a://$BUCKET/$SILVER_PREFIX``
 (voir ``.env.example``) ; ``--bronze`` et ``--silver`` les remplacent (chemin local ou URI).
 
-Usage (mise au point locale, sans executors Kubernetes) ::
+Usage (mise au point locale, sans executors Kubernetes, mémoire limitée) ::
 
     set -a; source .env; set +a
-    spark-submit --master "local[2]" --driver-memory 1g src/spark/bronze_to_silver.py
+    src/spark/run_local.sh src/spark/bronze_to_silver.py
     # fichiers locaux, sans S3 :
-    spark-submit --master "local[2]" --driver-memory 1g src/spark/bronze_to_silver.py \\
-        --bronze data/bronze --silver data/silver
+    src/spark/run_local.sh src/spark/bronze_to_silver.py --bronze data/bronze --silver data/silver
 """
 
 from __future__ import annotations
@@ -121,7 +120,7 @@ def build_spark(app_name: str) -> SparkSession:
     builder = (SparkSession.builder.appName(app_name)
                # Horodatages « naïfs » en UTC ; l'heure de Paris est gérée explicitement.
                .config("spark.sql.session.timeZone", "UTC")
-               .config("spark.sql.shuffle.partitions", "8"))
+               .config("spark.sql.shuffle.partitions", os.environ.get("SPARK_SHUFFLE_PARTITIONS", "2")))
     endpoint = os.environ.get("AWS_S3_ENDPOINT", "").strip()
     if endpoint:
         if not endpoint.startswith("http"):
