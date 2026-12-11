@@ -2,8 +2,8 @@
 
 ## Auteurs
 
-- NOM1 Prénom1
-- NOM2 Prénom2
+- BAN Abdullah
+- SLIMANE Wassim
 
 ## Prérequis
 
