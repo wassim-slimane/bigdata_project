@@ -63,6 +63,12 @@ kubectl get pods,jobs -l app=thermo-pipeline && kubectl logs -f job/thermo-pipel
 
 Le quota du namespace (4 CPU / 4 Gi, dont la moitié prise par le service VSCode) impose Spark en mode local dans un seul pod (limites 1 CPU / 2 Gi ; pic mesuré ≈ 1,6 Go) ; une seule étape : modifier `PIPELINE_STEPS` dans la ConfigMap.
 
-**5. Vérification indépendante** (DuckDB, SQL direct sur les fichiers bruts, sans le code Spark) : `duckdb < src/verify/verify_duckdb.sql` → contrôles (17 520 blocs, 24 incomplets), thermosensibilité par région (`regr_slope`) et consommation par habitant, à comparer à `gold/kpi_thermosensitivity` (type de jour et bloc `tous`) et `gold/kpi_conso_per_capita`.
+**5. Vérification indépendante** (DuckDB, SQL direct sur les fichiers bruts, sans le code Spark) : `duckdb < src/verify/verify_duckdb.sql` → contrôles (17 520 blocs, 24 incomplets), thermosensibilité par région (`regr_slope`) et consommation par habitant, puis comparaison côte à côte avec le gold de Spark lu sur S3 (`gold/kpi_thermosensitivity`, `gold/kpi_conso_per_capita`) :
+
+```bash
+duckdb -c "SET VARIABLE gold = 's3://$BUCKET/gold'" -c ".read src/verify/verify_duckdb.sql" -c ".read src/verify/compare_gold.sql"
+```
+
+Résultat du 11/12/2026 : écart nul (< 10⁻⁶) pour les 12 régions, mêmes nombres d'observations.
 
 Reproductibilité constatée : deux ingestions indépendantes (11/12/2026, deux namespaces, 16 h d'écart) donnent les mêmes SHA-256 ; les fichiers Météo-France `latest` changent chaque jour, mais seules les lignes 2026 sont modifiées.
