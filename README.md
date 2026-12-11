@@ -58,4 +58,18 @@ cd ../..
 
 Reproductibilité constatée : deux exécutions indépendantes, le 11/12/2026 à 16 h d'intervalle et dans deux namespaces différents, donnent les mêmes SHA-256 pour les 4 fichiers. Les fichiers Météo-France `latest` sont mis à jour chaque jour, mais seules les lignes 2026 changent ; l'extraction ne conserve que 2025.
 
-À compléter : envoi vers S3, pipeline Spark, vérification.
+### 2. Envoi vers la couche bronze sur S3
+
+Remplacer `<namespace>` par l'identifiant de son bucket Onyxia (ex. `user-xxx`). Les identifiants S3 sont fournis par le service Onyxia ; en cas d'erreur `ExpiredToken` / `AccessDenied`, les renouveler (« Mon compte » → « Connexion au stockage »).
+
+```bash
+export BUCKET=<namespace>/thermo
+export S3_ENDPOINT_URL="https://$AWS_S3_ENDPOINT"
+s5cmd cp "data/bronze/" "s3://$BUCKET/bronze/"
+s5cmd ls "s3://$BUCKET/bronze/*"
+```
+
+Résultat attendu : 5 objets (`MANIFEST.tsv` et les 4 fichiers ci-dessus, mêmes tailles).
+Variante qui revérifie les SHA-256 du manifeste avant l'envoi : `src/ingest/upload_bronze.sh`.
+
+À compléter : pipeline Spark, vérification.
