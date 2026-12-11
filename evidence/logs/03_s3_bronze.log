@@ -1,0 +1,30 @@
+==================================================================
+PREUVE      : 03_s3_bronze
+Date/heure  : 11/12/2026 13:26:28 UTC
+Namespace   : user-w-slimane-ece
+Pod (host)  : vscode-pyspark-286213-0
+Utilisateur : onyxia
+Commande    : src/ingest/upload_bronze.sh
+==================================================================
+Contrôle des SHA-256 locaux avant envoi
+referentiel/insee_popref2023_departements.csv: OK
+eco2mix/eco2mix_regions_2025_bloc6h.csv: OK
+meteo/meteo_2025_94stations.csv: OK
+meteo/stations_inventaire_2025.csv: OK
+Taille totale : 2872433 octets (budget 1 à 5 Mo)
+Envoi vers s3://user-w-slimane-ece/thermo/bronze/
+cp /home/onyxia/work/final_project/bigdata_project/data/bronze/MANIFEST.tsv s3://user-w-slimane-ece/thermo/bronze/MANIFEST.tsv
+cp /home/onyxia/work/final_project/bigdata_project/data/bronze/referentiel/insee_popref2023_departements.csv s3://user-w-slimane-ece/thermo/bronze/referentiel/insee_popref2023_departements.csv
+cp /home/onyxia/work/final_project/bigdata_project/data/bronze/meteo/stations_inventaire_2025.csv s3://user-w-slimane-ece/thermo/bronze/meteo/stations_inventaire_2025.csv
+cp /home/onyxia/work/final_project/bigdata_project/data/bronze/meteo/meteo_2025_94stations.csv s3://user-w-slimane-ece/thermo/bronze/meteo/meteo_2025_94stations.csv
+cp /home/onyxia/work/final_project/bigdata_project/data/bronze/eco2mix/eco2mix_regions_2025_bloc6h.csv s3://user-w-slimane-ece/thermo/bronze/eco2mix/eco2mix_regions_2025_bloc6h.csv
+2026/12/11 13:26:28              1073  MANIFEST.tsv
+2026/12/11 13:26:28           1367830  eco2mix/eco2mix_regions_2025_bloc6h.csv
+2026/12/11 13:26:28           1373934  meteo/meteo_2025_94stations.csv
+2026/12/11 13:26:28            124916  meteo/stations_inventaire_2025.csv
+2026/12/11 13:26:28              5753  referentiel/insee_popref2023_departements.csv
+==================================================================
+Fin         : 11/12/2026 13:26:29 UTC — code de sortie 0
+Log         : evidence/logs/03_s3_bronze.log
+À FAIRE     : capture d'écran → evidence/03_s3_bronze.png, commit
+==================================================================

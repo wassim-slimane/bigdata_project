@@ -1,0 +1,48 @@
+==================================================================
+PREUVE      : 02_ingest
+Date/heure  : 11/12/2026 00:47:25 UTC
+Namespace   : user-w-slimane-ece
+Pod (host)  : vscode-pyspark-286213-0
+Utilisateur : onyxia
+Commande    : src/ingest/ingest_all.sh
+==================================================================
+=== Ingestion démarrée le 2026-12-11T00:47:25Z, DATA_DIR=/home/onyxia/work/final_project/bigdata_project/data
+=== 1/3 Référentiel Insee
+Insee : téléchargement du fichier d'ensemble des populations de référence 2023
+  100 départements ; en-tête : REG;Région;DEP;Département;NBARR;NBCAN;NBCOM;PMUN;PTOT
+  referentiel/insee_popref2023_departements.csv       5753 octets  sha256=64a52212212f91987318c6e58484bc4e80e1163d480cb3441cc177c403e838f7
+=== 2/3 éCO2mix
+éCO2mix : téléchargement depuis l'API ODRÉ
+  lignes : 17520 (attendu 17520), régions : 12 (attendu 12)
+  eco2mix/eco2mix_regions_2025_bloc6h.csv          1367830 octets  sha256=22b2a8b7129ce4204909308d36a7c9dfffe1fd38c69ba04af81beb86932d1091
+=== 3/3 Météo-France
+Météo-France : téléchargement de 94 fichiers départementaux
+  94 fichiers, 34M compressés (non envoyés sur S3)
+Sélection des stations 2025 (365 jours, complétude >= 95%) :
+  actives                        1937
+  avec_temperature               1766
+  exclues_altitude               190
+  exclues_completude             19
+  eligibles                      1557
+  retenues                       94
+  retenues_sans_vent_complet     3
+  retenues_avec_temp_douteuse    0
+  relevés écrits                 34300
+  meteo/meteo_2025_94stations.csv                  1373934 octets  sha256=479c05057b62b77fe7d81a942b3d4af79a2ff1b54381e2095d67ac4a207d5e57
+  meteo/stations_inventaire_2025.csv                124916 octets  sha256=422a839b2bafc633c9d468aa857193a41e7b17a8b949c28037f2c2d5fbd20b79
+=== Fichiers bronze
+-rw-rw-r-- 1 onyxia users 1367830 Dec 11 00:47 eco2mix/eco2mix_regions_2025_bloc6h.csv
+-rw-rw-r-- 1 onyxia users 1373934 Dec 11 00:48 meteo/meteo_2025_94stations.csv
+-rw-rw-r-- 1 onyxia users  124916 Dec 11 00:48 meteo/stations_inventaire_2025.csv
+-rw-rw-r-- 1 onyxia users    5753 Dec 11 00:47 referentiel/insee_popref2023_departements.csv
+22b2a8b7129ce4204909308d36a7c9dfffe1fd38c69ba04af81beb86932d1091  eco2mix/eco2mix_regions_2025_bloc6h.csv
+479c05057b62b77fe7d81a942b3d4af79a2ff1b54381e2095d67ac4a207d5e57  meteo/meteo_2025_94stations.csv
+422a839b2bafc633c9d468aa857193a41e7b17a8b949c28037f2c2d5fbd20b79  meteo/stations_inventaire_2025.csv
+64a52212212f91987318c6e58484bc4e80e1163d480cb3441cc177c403e838f7  referentiel/insee_popref2023_departements.csv
+Taille totale : 2872433 octets (budget 1 à 5 Mo)
+=== Envoi S3 non demandé (relancer avec --upload, ou src/ingest/upload_bronze.sh)
+==================================================================
+Fin         : 11/12/2026 00:48:28 UTC — code de sortie 0
+Log         : evidence/logs/02_ingest.log
+À FAIRE     : capture d'écran → evidence/02_ingest.png, commit
+==================================================================
