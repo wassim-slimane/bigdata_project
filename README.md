@@ -35,4 +35,27 @@ kubectl auth can-i create jobs
 
 ## Reproduction
 
-À compléter : commandes pas à pas, relance, vérification.
+Toutes les commandes se lancent depuis la racine du dépôt.
+
+### 1. Ingestion des données brutes (local)
+
+Chaque script télécharge une source, écrit les fichiers retenus dans `data/bronze/` (non versionné) et les inscrit dans `data/bronze/MANIFEST.tsv` (chemin, URL, date UTC, taille, SHA-256).
+
+```bash
+src/ingest/download_referentiel.sh   # Insee : 100 départements, 5 753 octets
+src/ingest/download_eco2mix.sh       # éCO2mix : 17 520 lignes, 12 régions
+src/ingest/download_meteo.sh         # Météo-France : 94 fichiers (≈ 34 Mo, restent dans data/tmp/), 94 stations retenues
+```
+
+Contrôle de la taille (budget 1 à 5 Mo, ≈ 2,87 Mo attendus) et des empreintes :
+
+```bash
+cd data/bronze
+ls -l */*
+sha256sum */*
+cd ../..
+```
+
+Reproductibilité constatée : deux exécutions indépendantes, le 11/12/2026 à 16 h d'intervalle et dans deux namespaces différents, donnent les mêmes SHA-256 pour les 4 fichiers. Les fichiers Météo-France `latest` sont mis à jour chaque jour, mais seules les lignes 2026 changent ; l'extraction ne conserve que 2025.
+
+À compléter : envoi vers S3, pipeline Spark, vérification.
