@@ -1,0 +1,23 @@
+==================================================================
+PREUVE      : 05_s3_silver
+Date/heure  : 11/12/2026 17:46:55 UTC
+Namespace   : user-w-slimane-ece
+Pod (host)  : vscode-pyspark-286213-0
+Utilisateur : onyxia
+Commande    : aws s3 ls --recursive s3://user-w-slimane-ece/thermo/silver/
+==================================================================
+2026-12-11 15:08:58          0 thermo/silver/departement_population/_SUCCESS
+2026-12-11 15:08:58       4664 thermo/silver/departement_population/part-00000-db7c28ec-5c6b-4386-8931-e00b82edba2b-c000.snappy.parquet
+2026-12-11 15:08:50          0 thermo/silver/energy_block_clean/_SUCCESS
+2026-12-11 15:08:50     442406 thermo/silver/energy_block_clean/part-00000-6fbc8062-336c-47e2-afe0-2a44ac951728-c000.snappy.parquet
+2026-12-11 15:09:00          0 thermo/silver/rejects/_SUCCESS
+2026-12-11 15:09:00       3293 thermo/silver/rejects/part-00000-9cf4c49e-f384-4607-9a48-9d5f598f8c50-c000.snappy.parquet
+2026-12-11 15:08:53          0 thermo/silver/station_inventory/_SUCCESS
+2026-12-11 15:08:52      71708 thermo/silver/station_inventory/part-00000-603d1206-44c0-4aae-adb8-4b55156397ba-c000.snappy.parquet
+2026-12-11 15:08:55          0 thermo/silver/weather_station_day_clean/_SUCCESS
+2026-12-11 15:08:55     233794 thermo/silver/weather_station_day_clean/part-00000-ffb6fb6a-e147-4841-9b9a-e0781be6bb94-c000.snappy.parquet
+==================================================================
+Fin         : 11/12/2026 17:46:57 UTC — code de sortie 0
+Log         : evidence/logs/05_s3_silver.log
+À FAIRE     : capture d'écran → evidence/05_s3_silver.png, commit
+==================================================================
