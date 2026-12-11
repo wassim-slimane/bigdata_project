@@ -7,7 +7,14 @@
 
 ## Prérequis
 
-À compléter (service Onyxia utilisé, versions Spark / Python, droits Kubernetes, outils : uv, s5cmd, DuckDB).
+À compléter (service Onyxia utilisé, versions Spark / Python, outils : uv, s5cmd, DuckDB).
+
+Droits Kubernetes : le compte du service doit pouvoir créer des pods et des Jobs dans son namespace (rôle `admin` du service Onyxia). Vérification, chaque commande doit répondre `yes` :
+
+```bash
+kubectl auth can-i create pods
+kubectl auth can-i create jobs
+```
 
 ## Dataset
 
