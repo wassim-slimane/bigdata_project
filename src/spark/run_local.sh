@@ -3,6 +3,8 @@
 #
 # - Spark local sur 1 cœur, sans interface web, tas JVM du driver limité (SPARK_DRIVER_MEMORY,
 #   512m par défaut, minimum accepté par Spark ≈ 450m) : aucun pod executor n'est créé sur Kubernetes.
+# - Metaspace 320m (le client S3A charge beaucoup de classes ; 192m provoquait un
+#   OutOfMemoryError: Metaspace) et génération de code désactivée pour limiter les classes créées.
 # - Garde-fou : si la mémoire anonyme du conteneur dépasse MEM_LIMIT_MB (1700 par défaut),
 #   Spark est arrêté avant que le conteneur ne soit tué.
 #
@@ -24,7 +26,8 @@ setsid spark-submit \
   --conf spark.ui.enabled=false \
   --conf spark.sql.shuffle.partitions=2 \
   --conf spark.dynamicAllocation.enabled=false \
-  --conf "spark.driver.extraJavaOptions=-XX:+UseSerialGC -XX:MaxMetaspaceSize=192m -XX:ReservedCodeCacheSize=64m -XX:ActiveProcessorCount=1" \
+  --conf spark.sql.codegen.wholeStage=false \
+  --conf "spark.driver.extraJavaOptions=-XX:+UseSerialGC -XX:MaxMetaspaceSize=320m -XX:ReservedCodeCacheSize=64m -XX:ActiveProcessorCount=1" \
   "$@" &
 pid=$!
 
