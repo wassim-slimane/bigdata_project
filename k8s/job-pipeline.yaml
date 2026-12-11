@@ -1,0 +1,66 @@
+# Job Kubernetes : exécute le pipeline bronze → silver → gold dans un pod du namespace.
+#
+# Spark tourne en mode local dans le pod (run_local.sh) : le quota du namespace Onyxia
+# (4 CPU / 4Gi en limites, dont la moitié prise par le service VSCode) ne laisse pas la place
+# à des executors séparés. Avec plus de ressources, le même code passe à l'échelle avec
+# spark-submit --master k8s:// et des executors.
+#
+# Le quota impose des limites CPU et mémoire déclarées sur chaque conteneur.
+#
+# Prérequis : ConfigMap thermo-config et Secret thermo-s3 (voir les deux autres fichiers).
+#   kubectl delete job thermo-pipeline --ignore-not-found
+#   kubectl apply -f k8s/job-pipeline.yaml
+#   kubectl get pods,jobs -l app=thermo-pipeline
+#   kubectl logs -f job/thermo-pipeline
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: thermo-pipeline
+  labels:
+    app: thermo-pipeline
+spec:
+  backoffLimit: 0                 # pas de relance automatique : un échec doit être lu dans les logs
+  activeDeadlineSeconds: 1800     # arrêt au bout de 30 min
+  ttlSecondsAfterFinished: 86400  # pod et logs conservés 24 h (preuves)
+  template:
+    metadata:
+      labels:
+        app: thermo-pipeline
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: pipeline
+          # Même image que le service Onyxia vscode-pyspark (Spark 4.3, hadoop-aws, git)
+          image: inseefrlab/onyxia-vscode-pyspark:py3.14.7-spark4.3.0
+          command: ["bash", "-c"]
+          args:
+            - |
+              set -euo pipefail
+              echo "=== $(date -u '+%Y-%m-%dT%H:%M:%SZ') pod=$HOSTNAME"
+              echo "=== Code : $REPO_URL ($GIT_REF)"
+              git clone --quiet --depth 1 --branch "$GIT_REF" "$REPO_URL" /tmp/repo
+              cd /tmp/repo
+              echo "=== Commit : $(git rev-parse --short HEAD)"
+              echo "=== Données : s3://$BUCKET/{$BRONZE_PREFIX,$SILVER_PREFIX,$GOLD_PREFIX}"
+              for step in $PIPELINE_STEPS; do
+                case "$step" in
+                  silver) script=src/spark/bronze_to_silver.py ;;
+                  gold)   script=src/spark/silver_to_gold.py ;;
+                  *) echo "Étape inconnue : $step" >&2; exit 2 ;;
+                esac
+                echo "=== Étape $step : $script"
+                src/spark/run_local.sh "$script"
+              done
+              echo "=== $(date -u '+%Y-%m-%dT%H:%M:%SZ') pipeline terminé"
+          envFrom:
+            - configMapRef:
+                name: thermo-config
+            - secretRef:
+                name: thermo-s3
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "512Mi"
+            limits:
+              cpu: "1"
+              memory: "1536Mi"

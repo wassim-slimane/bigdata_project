@@ -1,0 +1,30 @@
+# Paramètres non secrets du pipeline, injectés en variables d'environnement dans le Job.
+#
+# <BUCKET> et <AWS_S3_ENDPOINT> sont remplacés à l'application par les variables du terminal
+# (BUCKET, ex. user-xxx/thermo ; AWS_S3_ENDPOINT, fournie par le service Onyxia) :
+#   sed -e "s#<BUCKET>#$BUCKET#" -e "s#<AWS_S3_ENDPOINT>#$AWS_S3_ENDPOINT#" k8s/configmap.yaml | kubectl apply -f -
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: thermo-config
+  labels:
+    app: thermo-pipeline
+data:
+  # Stockage S3 (Onyxia)
+  BUCKET: "<BUCKET>"
+  BRONZE_PREFIX: "bronze"
+  SILVER_PREFIX: "silver"
+  GOLD_PREFIX: "gold"
+  AWS_S3_ENDPOINT: "<AWS_S3_ENDPOINT>"
+  AWS_DEFAULT_REGION: "us-east-1"
+  # Code exécuté : dépôt public cloné au démarrage du pod
+  REPO_URL: "https://github.com/wassim-slimane/bigdata_project.git"
+  GIT_REF: "main"
+  # Étapes lancées, dans l'ordre : silver (bronze → silver), gold (silver → gold)
+  PIPELINE_STEPS: "silver gold"
+  # Paramètres d'analyse
+  TM_MAX: "15"
+  # Spark local dans le pod : tas du driver et garde-fou mémoire de run_local.sh,
+  # inférieur à la limite mémoire du conteneur (1536Mi, voir job-pipeline.yaml)
+  SPARK_DRIVER_MEMORY: "512m"
+  MEM_LIMIT_MB: "1300"
